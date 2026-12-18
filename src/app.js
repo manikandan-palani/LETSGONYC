@@ -184,7 +184,19 @@ function renderHighlights() {
     .sort((a, b) => (b.u ? 1 : 0) - (a.u ? 1 : 0)).filter((e, i, arr) => arr.findIndex(x => x.t === e.t) === i).slice(0, 10);
   box.hidden = picks.length < 3;
   if (box.hidden) return;
-  box.innerHTML = `<h2>✨ Don't miss</h2><div class="hl-row">${picks.map(e => `<button type="button" class="hl" data-open="${e.i}"><img src="${esc(e.g)}" alt="" loading="lazy" decoding="async" width="240" height="135" referrerpolicy="no-referrer"><div><b>${esc(e.t)}</b><small>${esc(e.a ? 'All day' : fmtClock(e.s).join(' '))} · ${esc(e.v || BORO[e.b])}</small></div></button>`).join('')}</div>`;
+  const arrow = (dir, label, d) => `<button type="button" class="hl-nav ${dir}" data-hl="${dir === 'prev' ? -1 : 1}" aria-label="${label}"${dir === 'prev' ? ' hidden' : ''}><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`;
+  box.innerHTML = `<h2>✨ Don't miss</h2><div class="hl-wrap">${arrow('prev', 'Show earlier picks', 'M15 5l-7 7 7 7')}<div class="hl-row">${picks.map(e => `<button type="button" class="hl" data-open="${e.i}"><img src="${esc(e.g)}" alt="" loading="lazy" decoding="async" width="240" height="135" referrerpolicy="no-referrer"><div><b>${esc(e.t)}</b><small>${esc(e.a ? 'All day' : fmtClock(e.s).join(' '))} · ${esc(e.v || BORO[e.b])}</small></div></button>`).join('')}</div>${arrow('next', 'Show more picks', 'M9 5l7 7-7 7')}</div>`;
+  const row = box.querySelector('.hl-row');
+  const prev = box.querySelector('.hl-nav.prev'), next = box.querySelector('.hl-nav.next');
+  const sync = () => {
+    prev.hidden = row.scrollLeft < 8;
+    next.hidden = row.scrollLeft + row.clientWidth >= row.scrollWidth - 8;
+  };
+  box.querySelectorAll('.hl-nav').forEach(b => b.addEventListener('click', () => {
+    row.scrollBy({ left: Number(b.dataset.hl) * Math.max(240, row.clientWidth - 120), behavior: 'smooth' });
+  }));
+  row.addEventListener('scroll', sync, { passive: true });
+  requestAnimationFrame(sync);
 }
 
 /* ---------------- ads + shop ---------------- */
