@@ -192,12 +192,15 @@ async function rssEvents(src, ctx) {
     if (src.publicOnly && it.categories.some(c => AUDIENCE_PRIVATE.test(c)) && !it.categories.some(c => AUDIENCE_PUBLIC.test(c))) return null;
     if (it.allDay && !it.location) return null; // academic deadlines etc.
     const start = it.pubDate ? toNyLocal(new Date(it.pubDate)) : null;
+    // LiveWhale writes "Venue ADDRESS:street, city" into one field
+    const [venue, addr = ''] = String(it.location || '').split(/\s*ADDRESS:\s*/i);
     return {
       title: it.title,
       start,
       end: it.ends ? (/^\d{4}-/.test(it.ends) ? normTime(it.ends) : toNyLocal(new Date(it.ends))) : null,
       allDay: it.allDay,
-      venue: it.location,
+      venue: venue.trim() || addr.split(',')[0],
+      address: addr.trim(),
       ...latLon(it.point),
       url: it.link,
       image: it.image,
