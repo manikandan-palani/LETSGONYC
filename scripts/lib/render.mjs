@@ -82,7 +82,7 @@ export async function renderSite({ root, dist, site, events, news, report, demo,
   const cssMin = minifyCss(css);
 
   const clientConfig = {
-    name: site.name, ads: site.ads, shop: site.shop, guides: site.guides, news,
+    name: site.name, ads: site.ads, shop: site.shop, news,
     cats: CATEGORIES.map(([id, label, emoji]) => [id, label, emoji]),
     generated, demo,
   };

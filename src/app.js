@@ -263,7 +263,6 @@ function renderTopAd() {
 
 /* ---------------- sidebar ---------------- */
 function renderSide() {
-  $('#guides').innerHTML = (CFG.guides || []).map(g => `<li><a href="${esc(safeLink(g.url))}" target="_blank" rel="noopener noreferrer">${esc(g.name)}</a></li>`).join('');
   const news = CFG.news || [];
   $('#newsBox').hidden = !news.length;
   $('#news').innerHTML = news.map(n => `<li><a href="${esc(safeLink(n.url))}" target="_blank" rel="noopener noreferrer">${esc(n.title)}<small>${esc(n.source)}</small></a></li>`).join('');
