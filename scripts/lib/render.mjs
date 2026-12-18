@@ -139,6 +139,7 @@ export async function renderSite({ root, dist, site, events, news, report, demo,
       .replaceAll('%%NAME%%', core.esc(site.name))
       .replaceAll('%%TAGLINE%%', core.esc(site.tagline))
       .replaceAll('%%H1%%', core.esc(pg.h))
+      .replace('%%GSV%%', () => site.googleSiteVerification ? `<meta name="google-site-verification" content="${core.esc(site.googleSiteVerification)}">` : '')
       .replaceAll('%%BASE%%', base)
       .replace('%%CSS%%', () => cssMin)
       .replace('%%CONFIG%%', () => JSON.stringify(clientConfig).replace(/</g, '\\u003c'))
