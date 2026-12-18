@@ -55,7 +55,9 @@
       "url": "https://www.ccny.cuny.edu/calendar/events.ics",
       "borough": "Manhattan",
       "defaultCategory": "learn",
-      "campus": true
+      "campus": true,
+      "enabled": false,
+      "_note": "City College blocks automated downloads (HTTP 403), so this is off."
     },
     {
       "id": "brooklyn-college",
