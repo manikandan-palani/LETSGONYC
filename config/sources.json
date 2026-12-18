@@ -1,0 +1,123 @@
+{
+  "_help": "Every source is optional. If one fails, the build keeps going with the rest. Types: socrata, ticketmaster, seatgeek, rss-events, ics, tribe, localist, news. 'borough' is a hint used when an event has no address. 'campus': true drops deadlines, trainings, online-only and away events. 'enabled': false turns a source off.",
+  "sources": [
+    {
+      "id": "nyc-parks",
+      "name": "NYC Parks",
+      "type": "socrata",
+      "dataset": "w3wp-dpdi",
+      "mapper": "parks"
+    },
+    {
+      "id": "nyc-permits",
+      "name": "NYC street fairs, markets & festivals",
+      "type": "socrata",
+      "dataset": "tvpp-9vvx",
+      "mapper": "permits"
+    },
+    {
+      "id": "ticketmaster",
+      "name": "Ticketmaster",
+      "type": "ticketmaster",
+      "keyEnv": "TICKETMASTER_KEY"
+    },
+    {
+      "id": "seatgeek",
+      "name": "SeatGeek",
+      "type": "seatgeek",
+      "keyEnv": "SEATGEEK_CLIENT_ID"
+    },
+    {
+      "id": "nyu",
+      "name": "NYU",
+      "type": "rss-events",
+      "url": "https://events.nyu.edu/live/rss/events/header/All%20Events",
+      "borough": "Manhattan",
+      "publicOnly": true,
+      "defaultCategory": "learn",
+      "campus": true
+    },
+    {
+      "id": "csi-cuny",
+      "name": "College of Staten Island (CUNY)",
+      "type": "ics",
+      "url": "https://www.csi.cuny.edu/csievents.ics",
+      "borough": "Staten Island",
+      "defaultCategory": "learn",
+      "campus": true,
+      "enabled": false,
+      "_note": "Mostly staff trainings during the winter break; turn on if it gets more public events."
+    },
+    {
+      "id": "ccny",
+      "name": "City College of New York (CUNY)",
+      "type": "ics",
+      "url": "https://www.ccny.cuny.edu/calendar/events.ics",
+      "borough": "Manhattan",
+      "defaultCategory": "learn",
+      "campus": true
+    },
+    {
+      "id": "brooklyn-college",
+      "name": "Brooklyn College",
+      "type": "tribe",
+      "url": "https://www.brooklyn.edu",
+      "borough": "Brooklyn",
+      "defaultCategory": "learn",
+      "campus": true
+    },
+    {
+      "id": "columbia-seminars",
+      "name": "Columbia University Seminars",
+      "type": "tribe",
+      "url": "https://universityseminars.columbia.edu",
+      "borough": "Manhattan",
+      "defaultCategory": "learn",
+      "campus": true,
+      "enabled": false
+    },
+    {
+      "id": "columbia-entrepreneurship",
+      "name": "Columbia Entrepreneurship",
+      "type": "tribe",
+      "url": "https://entrepreneurship.columbia.edu",
+      "borough": "Manhattan",
+      "defaultCategory": "learn",
+      "campus": true
+    },
+    {
+      "id": "downtown-brooklyn",
+      "name": "Downtown Brooklyn",
+      "type": "tribe",
+      "url": "https://downtownbrooklyn.com",
+      "borough": "Brooklyn",
+      "enabled": false
+    },
+    {
+      "id": "cornell-tech",
+      "name": "Cornell Tech (Roosevelt Island)",
+      "type": "localist",
+      "url": "https://events.cornell.edu",
+      "params": {
+        "group_id": "",
+        "keyword": "Cornell Tech"
+      },
+      "borough": "Manhattan",
+      "defaultCategory": "learn",
+      "enabled": false,
+      "campus": true
+    },
+    {
+      "id": "gothamist",
+      "name": "Gothamist",
+      "type": "news",
+      "url": "https://gothamist.com/feed"
+    },
+    {
+      "id": "brooklynvegan",
+      "name": "BrooklynVegan",
+      "type": "news",
+      "url": "https://www.brooklynvegan.com/feed/"
+    }
+  ]
+}

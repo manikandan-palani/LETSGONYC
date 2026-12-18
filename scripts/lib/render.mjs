@@ -1,0 +1,172 @@
+// Writes dist/: pre-rendered HTML pages (home + one per borough / category / filter),
+// compact JSON data, service worker, manifest, sitemap.
+import { readFile, writeFile, mkdir } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import { join } from 'node:path';
+import * as core from '../../src/core.js';
+import { nowNy, addDays } from './util.mjs';
+
+const slug = s => s.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+function compact(e, srcIndex) {
+  const o = { i: e.id, t: e.title, s: e.start, b: core.BORO.indexOf(e.borough), c: e.cats, o: srcIndex };
+  if (e.end && e.end > e.start) o.e = e.end;
+  if (e.allDay) o.a = 1;
+  if (e.venue) o.v = e.venue;
+  if (e.address && e.address !== e.venue) o.d = e.address;
+  if (e.free) o.f = 1;
+  if (e.kids) o.k = 1;
+  if (e.price && !e.free) o.p = e.price;
+  if (e.url) o.u = e.url;
+  if (e.image) o.g = e.image;
+  if (e.lat) { o.y = e.lat; o.x = e.lon; }
+  if (e.desc) o.n = e.desc;
+  return o;
+}
+
+function minifyCss(css) {
+  return css.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s+/g, ' ').replace(/\s*([{}:;,>])\s*/g, '$1').replace(/;}/g, '}').trim();
+}
+function stripJs(js) {
+  // light-touch: drop full-line comments and leading indentation (safe for our own code)
+  return js.split('\n').map(l => l.trim()).filter(l => l && !l.startsWith('//')).join('\n');
+}
+
+const sha = t => `'sha256-${createHash('sha256').update(t, 'utf8').digest('base64')}'`;
+
+/**
+ * Content-Security-Policy for one page: only this page's own inline scripts and styles
+ * (by hash) may run, nothing may be framed or posted, images may come from https sites.
+ * AdSense needs a looser policy, so it is only widened when an ad slot uses AdSense.
+ */
+function cspFor(html, adsense) {
+  const scripts = [...html.matchAll(/<script(?![^>]*\btype=["']application\/(?:ld\+)?json["'])[^>]*>([\s\S]*?)<\/script>/g)].map(m => sha(m[1]));
+  const styles = [...html.matchAll(/<style>([\s\S]*?)<\/style>/g)].map(m => sha(m[1]));
+  const g = adsense ? ' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://*.gstatic.com https://*.adtrafficquality.google' : '';
+  return [
+    "default-src 'self'",
+    `script-src 'self' ${scripts.join(' ')}${g}`,
+    adsense ? "style-src 'self' 'unsafe-inline'" : `style-src 'self' ${styles.join(' ')}`,
+    "img-src 'self' https: data:",
+    `connect-src 'self'${adsense ? ' https:' : ''}`,
+    `frame-src ${adsense ? 'https:' : "'none'"}`,
+    "font-src 'self'", "manifest-src 'self'", "worker-src 'self'", "media-src 'none'",
+    "object-src 'none'", "base-uri 'none'", "form-action 'none'", 'upgrade-insecure-requests',
+  ].join('; ');
+}
+
+function nyOffset(local) {
+  const d = new Date(local + ':00Z');
+  const name = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', timeZoneName: 'shortOffset' }).formatToParts(d).find(p => p.type === 'timeZoneName')?.value || 'GMT-5';
+  const h = +name.replace('GMT', '') || -5;
+  return `${h < 0 ? '-' : '+'}${String(Math.abs(h)).padStart(2, '0')}:00`;
+}
+
+export async function renderSite({ root, dist, site, events, news, report, demo, CATEGORIES }) {
+  const now = nowNy();
+  const today = now.slice(0, 10);
+  const generated = new Date().toISOString();
+  const srcNames = report.map(r => r.name);
+  const ev = events.map(e => compact(e, srcNames.indexOf(e.source)));
+
+  const cats = Object.fromEntries(CATEGORIES.map(([id, label, emoji]) => [id, [label, emoji]]));
+  const soonEnd = addDays(today, 2);
+  const soon = ev.filter(e => e.s.slice(0, 10) <= soonEnd && !core.isOver(e, now));
+  await writeFile(join(dist, 'data/soon.json'), JSON.stringify({ g: generated, src: srcNames, ev: soon }));
+  await writeFile(join(dist, 'data/all.json'), JSON.stringify({ g: generated, src: srcNames, ev }));
+  await writeFile(join(dist, 'data/status.json'), JSON.stringify({ generated, demo, total: ev.length, sources: report }, null, 1));
+
+  const [tpl, css, app, coreJs, icons] = await Promise.all(['src/index.html', 'src/styles.css', 'src/app.js', 'src/core.js', 'src/icons.svg'].map(f => readFile(join(root, f), 'utf8')));
+  const adsense = Object.values(site.ads || {}).some(a => a && a.mode === 'adsense');
+  const js = stripJs(coreJs.replace(/^export /gm, '') + '\n' + app);
+  const cssMin = minifyCss(css);
+
+  const clientConfig = {
+    name: site.name, ads: site.ads, shop: site.shop, guides: site.guides, news,
+    cats: CATEGORIES.map(([id, label, emoji]) => [id, label, emoji]),
+    generated, demo,
+  };
+
+  const pages = [
+    { path: '', title: `${site.name}: things to do in New York City today`, h: 'Everything happening in NYC', st: {} },
+    { path: 'tonight', title: `Things to do in NYC tonight | ${site.name}`, h: 'Tonight in NYC', st: { when: 'tonight' } },
+    { path: 'this-weekend', title: `Things to do in NYC this weekend | ${site.name}`, h: 'This weekend in NYC', st: { when: 'weekend' } },
+    { path: 'free', title: `Free events in NYC today | ${site.name}`, h: 'Free things to do in NYC', st: { free: 1 } },
+    { path: 'kids', title: `Kids & family events in NYC | ${site.name}`, h: 'Kids & family events in NYC', st: { kids: 1 } },
+    ...core.BORO.map((b, i) => ({ path: slug(b), title: `Things to do in ${b} today | ${site.name}`, h: `Everything happening in ${b}`, st: { b: i } })),
+    ...CATEGORIES.filter(([id]) => id !== 'kids').map(([id, label]) => ({ path: slug(label), title: `${label} events in NYC | ${site.name}`, h: `${label} in NYC`, st: { c: [id] } })),
+  ];
+
+  const matches = (e, st, when) => core.matchesWhen(e, when, now)
+    && (st.b == null || e.b === st.b) && (!st.free || e.f) && (!st.kids || e.k) && (!st.c || st.c.some(c => e.c.includes(c)));
+
+  for (const pg of pages) {
+    const base = pg.path ? '../' : './';
+    let when = pg.st.when || 'today';
+    let list = ev.filter(e => matches(e, pg.st, when));
+    if (list.length < 3 && !pg.st.when) { when = 'week'; list = ev.filter(e => matches(e, pg.st, when)); }
+    const from = core.whenRange(when, now)[0];
+    list.sort((a, b) => core.sortKey(a, from).localeCompare(core.sortKey(b, from)));
+    const first = list.slice(0, 20);
+    const single = !['week', 'weekend', 'all'].includes(when);
+    let html = '', lastHead = '';
+    for (const e of first) {
+      const head = single ? core.partOfDay(e, now, true) : core.dayLabel(core.sortKey(e, from).slice(0, 10), today);
+      if (head !== lastHead) { html += `<h2 class="grp">${core.esc(head)}</h2>`; lastHead = head; }
+      html += core.cardHTML(e, { cats, now, base });
+    }
+    const st = { ...pg.st, when };
+    const desc = `${list.length} ${pg.h.replace(/^Everything happening in /, 'events in ')} ${when === 'week' ? 'this week' : when === 'weekend' ? 'this weekend' : when === 'tonight' ? 'tonight' : 'today'}. ${site.tagline}`;
+    const jsonld = {
+      '@context': 'https://schema.org', '@type': 'ItemList', name: pg.h,
+      itemListElement: first.slice(0, 15).map((e, i) => ({
+        '@type': 'ListItem', position: i + 1,
+        item: {
+          '@type': 'Event', name: e.t, startDate: e.a ? e.s.slice(0, 10) : e.s + nyOffset(e.s),
+          ...(e.e ? { endDate: e.e + nyOffset(e.e) } : {}),
+          eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode', eventStatus: 'https://schema.org/EventScheduled',
+          location: { '@type': 'Place', name: e.v || core.BORO[e.b], address: { '@type': 'PostalAddress', streetAddress: e.d || '', addressLocality: core.BORO[e.b], addressRegion: 'NY', addressCountry: 'US' } },
+          ...(e.g ? { image: [e.g] } : {}), ...(e.u ? { url: e.u } : {}),
+          ...(e.f ? { isAccessibleForFree: true } : {}),
+        },
+      })),
+    };
+    const out = tpl
+      .replaceAll('%%TITLE%%', core.esc(pg.title))
+      .replaceAll('%%DESC%%', core.esc(desc))
+      .replaceAll('%%CANONICAL%%', core.esc(`${site.url.replace(/\/$/, '')}/${pg.path ? pg.path + '/' : ''}`))
+      .replaceAll('%%THEME%%', site.themeColor || '#ff5a36')
+      .replaceAll('%%NAME%%', core.esc(site.name))
+      .replaceAll('%%TAGLINE%%', core.esc(site.tagline))
+      .replaceAll('%%H1%%', core.esc(pg.h))
+      .replaceAll('%%BASE%%', base)
+      .replace('%%CSS%%', () => cssMin)
+      .replace('%%CONFIG%%', () => JSON.stringify(clientConfig).replace(/</g, '\\u003c'))
+      .replace('%%STATE%%', () => JSON.stringify(st))
+      .replace('%%JSONLD%%', () => JSON.stringify(jsonld).replace(/</g, '\\u003c'))
+      .replace('%%LIST%%', () => html || '<p class="empty">Loading events…</p>')
+      .replace('%%COUNT%%', String(list.length))
+      .replace('%%ICONS%%', () => icons.trim())
+      .replace('%%JS%%', () => js);
+    const final = out.replace('%%CSP%%', () => cspFor(out, adsense));
+    const dir = join(dist, pg.path);
+    await mkdir(dir, { recursive: true });
+    await writeFile(join(dir, 'index.html'), final);
+
+  }
+
+  const siteUrl = site.url.replace(/\/$/, '');
+  await writeFile(join(dist, '404.html'), `<!doctype html><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Not found | ${core.esc(site.name)}</title><style>body{font:18px/1.5 system-ui,sans-serif;display:grid;place-items:center;min-height:90vh;margin:0;background:#fbf8f3;color:#17151c;text-align:center}a{display:inline-block;margin-top:12px;padding:12px 22px;border-radius:99px;background:${site.themeColor};color:#fff;font-weight:800;text-decoration:none}</style><div><div style="font-size:64px">🗽</div><h1>This page took the wrong train.</h1><a href="${core.esc(siteUrl)}/">See what's on in NYC</a></div>`);
+  await writeFile(join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map(p => `<url><loc>${siteUrl}/${p.path ? p.path + '/' : ''}</loc><lastmod>${generated.slice(0, 10)}</lastmod><changefreq>daily</changefreq></url>`).join('\n')}\n</urlset>\n`);
+  await writeFile(join(dist, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${siteUrl}/sitemap.xml\n`);
+  await writeFile(join(dist, 'manifest.webmanifest'), JSON.stringify({
+    name: site.name, short_name: site.name, start_url: './', display: 'standalone', background_color: '#fbf8f3', theme_color: site.themeColor,
+    icons: [{ src: 'icon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any' }],
+  }));
+    await writeFile(join(dist, 'icon.svg'), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" rx="13" fill="${site.themeColor}"/><path d="M24 7C16.3 7 10 13.1 10 20.6C10 31 24 41 24 41s14-10 14-20.4C38 13.1 31.7 7 24 7z" fill="#fff"/><circle cx="20" cy="19" r="1.9" fill="#2b2233"/><circle cx="28" cy="19" r="1.9" fill="#2b2233"/><path d="M21 23q3 2.8 6 0" fill="none" stroke="#2b2233" stroke-width="1.6" stroke-linecap="round"/><circle cx="16.5" cy="22.5" r="2" fill="#ff7d9c" opacity=".6"/><circle cx="31.5" cy="22.5" r="2" fill="#ff7d9c" opacity=".6"/></svg>`);
+  const swVersion = generated.replace(/\D/g, '');
+  const sw = (await readFile(join(root, 'src/sw.js'), 'utf8')).replace('%%VERSION%%', swVersion);
+  await writeFile(join(dist, 'sw.js'), sw);
+  await writeFile(join(dist, '.nojekyll'), '');
+  return { pages: pages.length };
+}

@@ -1,0 +1,131 @@
+{
+  "name": "LetsGo NYC",
+  "tagline": "Everything happening in all 5 boroughs. Updated every hour.",
+  "url": "https://manikandan-palani.github.io/LETSGONYC",
+  "themeColor": "#ff5a36",
+  "daysAhead": 30,
+  "shop": {
+    "_how": "HIDDEN for now. To show it: change enabled to true, fill in title, text, price, link (and image if you like), then commit. See HOW-TO-SELL.md.",
+    "enabled": false,
+    "label": "Shop",
+    "title": "The LetsGo NYC Pocket Map",
+    "text": "A fold-out map of 100 free things to do in all five boroughs. Printed in Brooklyn.",
+    "price": "$12",
+    "cta": "Buy now",
+    "link": "https://buy.stripe.com/test_your_link",
+    "image": ""
+  },
+  "ads": {
+    "_how": "Three ad spaces. Each one has a mode: forsale (shows 'This space is for sale' and points to your email), house (an ad you sold: fill title, text, cta, link, image), adsense (Google AdSense), or off.",
+    "contactEmail": "letsgonyc2026@gmail.com",
+    "adsenseClient": "ca-pub-XXXXXXXXXXXXXXXX",
+    "top": {
+      "_where": "slim banner above Don't miss",
+      "mode": "forsale",
+      "title": "",
+      "text": "",
+      "cta": "",
+      "link": "",
+      "image": "",
+      "adsenseSlot": ""
+    },
+    "side": {
+      "_where": "card right under your shop",
+      "mode": "forsale",
+      "title": "",
+      "text": "",
+      "cta": "",
+      "link": "",
+      "image": "",
+      "adsenseSlot": ""
+    },
+    "list": {
+      "_where": "card between events in the list (off to keep it clean)",
+      "mode": "off",
+      "title": "",
+      "text": "",
+      "cta": "",
+      "link": "",
+      "image": "",
+      "adsenseSlot": ""
+    }
+  },
+  "guides": [
+    {
+      "name": "Time Out New York",
+      "url": "https://www.timeout.com/newyork/things-to-do"
+    },
+    {
+      "name": "Secret NYC",
+      "url": "https://secretnyc.co/"
+    },
+    {
+      "name": "The Skint",
+      "url": "https://theskint.com/"
+    },
+    {
+      "name": "Nonsense NYC",
+      "url": "https://nonsensenyc.com/"
+    },
+    {
+      "name": "Oh My Rockness",
+      "url": "https://www.ohmyrockness.com/"
+    },
+    {
+      "name": "Resident Advisor NYC",
+      "url": "https://ra.co/events/us/newyork"
+    },
+    {
+      "name": "DICE",
+      "url": "https://dice.fm/browse/new_york"
+    },
+    {
+      "name": "See Saw",
+      "url": "https://www.seesawart.com/"
+    },
+    {
+      "name": "Thought Gallery",
+      "url": "https://thoughtgallery.org/"
+    },
+    {
+      "name": "Screen Slate",
+      "url": "https://www.screenslate.com/"
+    },
+    {
+      "name": "DoNYC",
+      "url": "https://donyc.com/"
+    },
+    {
+      "name": "NYC for Free",
+      "url": "https://www.nycforfree.co/events"
+    },
+    {
+      "name": "Brokelyn",
+      "url": "https://brokelyn.com/"
+    },
+    {
+      "name": "Brooklyn Based",
+      "url": "https://brooklynbased.com/"
+    },
+    {
+      "name": "Bowery Boogie",
+      "url": "https://www.boweryboogie.com/"
+    },
+    {
+      "name": "EV Grieve",
+      "url": "https://evgrieve.com/"
+    },
+    {
+      "name": "NYC Parks Events",
+      "url": "https://www.nycgovparks.org/events"
+    },
+    {
+      "name": "Pulsd",
+      "url": "https://pulsd.com/new-york"
+    },
+    {
+      "name": "whatson.nyc",
+      "url": "https://whatson.nyc/"
+    }
+  ]
+}
