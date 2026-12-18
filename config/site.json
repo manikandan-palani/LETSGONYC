@@ -6,7 +6,7 @@
   "googleSiteVerification": "9eRXlZXAZoc4JalgiLCcUf1-XHO32QWi8ufBOE59GwE",
   "daysAhead": 30,
   "shop": {
-    "_how": "HIDDEN for now. To show it: change enabled to true, fill in title, text, price, link (and image if you like), then commit. See HOW-TO-SELL.md.",
+    "_how": "HIDDEN for now. To show it: change enabled to true, fill in title, text, price, link (and image if you like), then commit.",
     "enabled": false,
     "label": "Shop",
     "title": "The LetsGo NYC Pocket Map",
