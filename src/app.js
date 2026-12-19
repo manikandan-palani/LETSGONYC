@@ -180,12 +180,12 @@ function renderControls(counts) {
 
 function renderHighlights() {
   const box = $('#highlights');
-  const picks = state.saved || state.q ? [] : list.filter(e => e.g && !e.a).slice(0, 60)
-    .sort((a, b) => (b.u ? 1 : 0) - (a.u ? 1 : 0)).filter((e, i, arr) => arr.findIndex(x => x.t === e.t) === i).slice(0, 10);
+  const picks = state.saved || state.q ? [] : list.filter(e => !e.a && (e.g || e.u || e.n)).slice(0, 60)
+    .sort((a, b) => (b.g ? 2 : 0) + (b.u ? 1 : 0) - (a.g ? 2 : 0) - (a.u ? 1 : 0)).filter((e, i, arr) => arr.findIndex(x => x.t === e.t) === i).slice(0, 10);
   box.hidden = picks.length < 3;
   if (box.hidden) return;
   const arrow = (dir, label, d) => `<button type="button" class="hl-nav ${dir}" data-hl="${dir === 'prev' ? -1 : 1}" aria-label="${label}"${dir === 'prev' ? ' hidden' : ''}><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`;
-  box.innerHTML = `<h2>✨ Don't miss</h2><div class="hl-wrap">${arrow('prev', 'Show earlier picks', 'M15 5l-7 7 7 7')}<div class="hl-row">${picks.map(e => `<button type="button" class="hl" data-open="${e.i}"><img src="${esc(e.g)}" alt="" loading="lazy" decoding="async" width="240" height="135" referrerpolicy="no-referrer"><div><b>${esc(e.t)}</b><small>${esc(e.a ? 'All day' : fmtClock(e.s).join(' '))} · ${esc(e.v || BORO[e.b])}</small></div></button>`).join('')}</div>${arrow('next', 'Show more picks', 'M9 5l7 7-7 7')}</div>`;
+  box.innerHTML = `<h2>✨ Don't miss</h2><div class="hl-wrap">${arrow('prev', 'Show earlier picks', 'M15 5l-7 7 7 7')}<div class="hl-row">${picks.map(e => `<button type="button" class="hl" data-open="${e.i}">${e.g ? `<img src="${esc(e.g)}" alt="" loading="lazy" decoding="async" width="240" height="135" referrerpolicy="no-referrer">` : `<div class="ph c-${esc(e.c[0] || 'community')}">${icon(CATS[e.c[0]] ? e.c[0] : 'community')}</div>`}<div><b>${esc(e.t)}</b><small>${esc(e.a ? 'All day' : fmtClock(e.s).join(' '))} · ${esc(e.v || BORO[e.b])}</small></div></button>`).join('')}</div>${arrow('next', 'Show more picks', 'M9 5l7 7-7 7')}</div>`;
   const row = box.querySelector('.hl-row');
   const prev = box.querySelector('.hl-nav.prev'), next = box.querySelector('.hl-nav.next');
   const sync = () => {
@@ -193,7 +193,7 @@ function renderHighlights() {
     next.hidden = row.scrollLeft + row.clientWidth >= row.scrollWidth - 8;
   };
   box.querySelectorAll('.hl-nav').forEach(b => b.addEventListener('click', () => {
-    row.scrollBy({ left: Number(b.dataset.hl) * Math.max(240, row.clientWidth - 120), behavior: 'smooth' });
+    row.scrollBy({ left: Number(b.dataset.hl) * Math.max(240, row.clientWidth - 120), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   }));
   row.addEventListener('scroll', sync, { passive: true });
   requestAnimationFrame(sync);
@@ -310,7 +310,7 @@ function openSheet(id, push = true) {
     + `<button class="btn ghost" type="button" data-act="share">↗ Share</button>`
     + `<button class="btn ghost" type="button" data-save="${e.i}" aria-pressed="${isSaved}">${isSaved ? '♥ Saved' : '♡ Save'}</button>`
     + `</div>${e.n ? `<p class="desc">${esc(e.n)}</p>` : ''}`
-    + `<p class="src">Source: ${esc(srcNames[e.o] || 'public listing')}. Details can change, so check with the organizer before you go.</p></div>`;
+    + `<p class="src">Source: ${esc(srcNames[e.o] || 'public listing')}. Details can change, so check with the organizer before you go.${contact().mail ? ` <a href="mailto:${esc(contact().mail)}?subject=${encodeURIComponent('Remove or fix a listing: ' + e.t.slice(0, 80))}&amp;body=${encodeURIComponent('Event: ' + e.t + '\nLink: ' + location.origin + location.pathname + '?e=' + e.i + '\n\nWhat should we change or remove?\n')}">Report or remove this listing</a>` : ''}</p></div>`;
   const d = $('#sheet');
   if (!d.open) d.showModal();
   d.scrollTop = 0;

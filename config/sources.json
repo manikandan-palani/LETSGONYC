@@ -1,5 +1,5 @@
 {
-  "_help": "Every source is optional. If one fails, the build keeps going with the rest. Types: socrata, ticketmaster, seatgeek, rss-events, ics, tribe, localist, news. 'borough' is a hint used when an event has no address. 'campus': true drops deadlines, trainings, online-only and away events. 'enabled': false turns a source off.",
+  "_help": "Every source is optional. If one fails, the build keeps going with the rest. Types: socrata, ticketmaster, seatgeek, rss-events, ics, tribe, localist, news. 'borough' is a hint used when an event has no address. 'campus': true drops deadlines, trainings, online-only and away events. 'enabled': false turns a source off. 'images': true shows that source's event photos; leave it off unless the source's terms allow reuse (other events get the site's own icons).",
   "sources": [
     {
       "id": "nyc-parks",
@@ -19,13 +19,15 @@
       "id": "ticketmaster",
       "name": "Ticketmaster",
       "type": "ticketmaster",
-      "keyEnv": "TICKETMASTER_KEY"
+      "keyEnv": "TICKETMASTER_KEY",
+      "images": true
     },
     {
       "id": "seatgeek",
       "name": "SeatGeek",
       "type": "seatgeek",
-      "keyEnv": "SEATGEEK_CLIENT_ID"
+      "keyEnv": "SEATGEEK_CLIENT_ID",
+      "images": true
     },
     {
       "id": "nyu",

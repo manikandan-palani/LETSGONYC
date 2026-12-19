@@ -137,6 +137,7 @@ export async function renderSite({ root, dist, site, events, news, report, demo,
       .replaceAll('%%CANONICAL%%', core.esc(`${site.url.replace(/\/$/, '')}/${pg.path ? pg.path + '/' : ''}`))
       .replaceAll('%%THEME%%', site.themeColor || '#ff5a36')
       .replaceAll('%%NAME%%', core.esc(site.name))
+      .replaceAll('%%YEAR%%', String(new Date().getFullYear()))
       .replaceAll('%%TAGLINE%%', core.esc(site.tagline))
       .replaceAll('%%H1%%', core.esc(pg.h))
       .replace('%%GSV%%', () => site.googleSiteVerification ? `<meta name="google-site-verification" content="${core.esc(site.googleSiteVerification)}">` : '')
@@ -157,6 +158,8 @@ export async function renderSite({ root, dist, site, events, news, report, demo,
   }
 
   const siteUrl = site.url.replace(/\/$/, '');
+  const info = await renderInfoPages({ root, dist, site, siteUrl });
+  pages.push(...info.map(path => ({ path })));
   await writeFile(join(dist, '404.html'), `<!doctype html><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Not found | ${core.esc(site.name)}</title><style>body{font:18px/1.5 system-ui,sans-serif;display:grid;place-items:center;min-height:90vh;margin:0;background:#fbf8f3;color:#17151c;text-align:center}a{display:inline-block;margin-top:12px;padding:12px 22px;border-radius:99px;background:${site.themeColor};color:#fff;font-weight:800;text-decoration:none}</style><div><div style="font-size:64px">🗽</div><h1>This page took the wrong train.</h1><a href="${core.esc(siteUrl)}/">See what's on in NYC</a></div>`);
   await writeFile(join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map(p => `<url><loc>${siteUrl}/${p.path ? p.path + '/' : ''}</loc><lastmod>${generated.slice(0, 10)}</lastmod><changefreq>daily</changefreq></url>`).join('\n')}\n</urlset>\n`);
   await writeFile(join(dist, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${siteUrl}/sitemap.xml\n`);
@@ -170,4 +173,39 @@ export async function renderSite({ root, dist, site, events, news, report, demo,
   await writeFile(join(dist, 'sw.js'), sw);
   await writeFile(join(dist, '.nojekyll'), '');
   return { pages: pages.length };
+}
+
+// Privacy, terms, accessibility and contact: plain pages with no JavaScript at all.
+const INFO = [['privacy', 'Privacy'], ['terms', 'Terms of use'], ['accessibility', 'Accessibility'], ['contact', 'Contact']];
+const INFO_CSS = `:root{--bg:#fbf8f3;--card:#fff;--ink:#17151c;--ink2:#5d5866;--line:#ece6dc;--brand:#ff5a36;--link:#b8321a;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#121016;--card:#1c1a22;--ink:#f4f1f8;--ink2:#b9b3c4;--line:#2c2934;--link:#ff9c80}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 ui-rounded,"SF Pro Rounded","Segoe UI Variable Display",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px}header{border-bottom:1px solid var(--line)}header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;color:var(--ink);text-decoration:none}.logo img{width:34px;height:34px}
+.home{font-weight:700;color:var(--link)}main{padding:28px 0 40px}h1{font-size:38px;line-height:1.1;letter-spacing:-.03em;margin:8px 0 12px}
+h2{font-size:21px;margin:30px 0 6px;letter-spacing:-.01em}.lead{font-size:19px;color:var(--ink2)}a{color:var(--link)}ul{padding-left:22px}li{margin:8px 0}.muted{color:var(--ink2);font-size:15px;margin-top:32px}
+.cards{display:grid;gap:12px;margin-top:22px}.cardlink{display:block;padding:16px 18px;border:1px solid var(--line);border-radius:18px;background:var(--card);text-decoration:none;color:var(--ink)}
+.cardlink b{display:block;font-size:18px;color:var(--link)}.cardlink span{color:var(--ink2);font-size:16px}.cardlink:hover,.cardlink:focus-visible{border-color:var(--brand)}
+a:focus-visible{outline:3px solid var(--brand);outline-offset:2px;border-radius:6px}footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:15px;color:var(--ink2)}footer nav{display:flex;flex-wrap:wrap;gap:6px 16px}`;
+export const infoLinks = base => INFO.map(([p, t]) => `<a href="${base}${p}/">${t}</a>`).join(' · ');
+
+async function renderInfoPages({ root, dist, site, siteUrl }) {
+  const email = String(site.ads?.contactEmail || '').trim();
+  const updated = new Date().toLocaleDateString('en-US', { timeZone: 'America/New_York', month: 'long', day: 'numeric', year: 'numeric' });
+  for (const [path, title] of INFO) {
+    const body = (await readFile(join(root, 'src/pages', path + '.html'), 'utf8'))
+      .replaceAll('%%NAMEQ%%', encodeURIComponent(site.name)).replaceAll('%%NAME%%', core.esc(site.name))
+      .replaceAll('%%EMAIL%%', core.esc(email)).replaceAll('%%UPDATED%%', site.legalUpdated ? core.esc(site.legalUpdated) : updated);
+    const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">`
+      + `<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src ${sha(INFO_CSS)}; img-src 'self'; base-uri 'none'; form-action 'none'">`
+      + `<meta name="referrer" content="strict-origin-when-cross-origin"><title>${title} | ${core.esc(site.name)}</title>`
+      + `<meta name="description" content="${title} for ${core.esc(site.name)}, a free guide to things to do in New York City.">`
+      + `<link rel="canonical" href="${core.esc(siteUrl)}/${path}/"><link rel="icon" href="../icon.svg" type="image/svg+xml"><style>${INFO_CSS}</style></head><body>`
+      + `<header><div class="wrap"><a class="logo" href="../"><img src="../icon.svg" alt="" width="34" height="34">${core.esc(site.name)}</a><a class="home" href="../">See what's on →</a></div></header>`
+      + `<main class="wrap">${body}</main>`
+      + `<footer><div class="wrap"><nav aria-label="Site information">${infoLinks('../')}</nav><p>© ${new Date().getFullYear()} ${core.esc(site.name)}</p></div></footer></body></html>`;
+    await mkdir(join(dist, path), { recursive: true });
+    await writeFile(join(dist, path, 'index.html'), html);
+  }
+  return INFO.map(([p]) => p);
 }

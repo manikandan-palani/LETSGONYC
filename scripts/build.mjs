@@ -50,6 +50,8 @@ const eventResults = await Promise.all(active.filter(s => s.type !== 'news').map
   try {
     const raw = await withTimeout(adapter(src, ctx), 180000, src.id);
     const events = raw.map(r => r && (src.campus ? campusFilter(r) : r)).map(r => r && finalize(r, src)).filter(Boolean);
+    // Photos belong to the organizers. Only show them from sources whose terms allow it ("images": true).
+    if (src.images !== true) for (const e of events) e.image = '';
     report.push({ id: src.id, name: src.name, ok: true, count: events.length });
     log(`  ✓ ${src.id}: ${events.length} events (${raw.length} raw)`);
     return events;
