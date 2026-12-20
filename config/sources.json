@@ -622,6 +622,222 @@
       "address": "980 Park Ave, New York, NY 10028",
       "defaultCategory": "music",
       "include": "concert|recital|organ|choir|carol|music|messiah|sacred|festival"
+    },
+    {
+      "id": "zinc-bar",
+      "name": "Zinc Bar",
+      "type": "tribe",
+      "url": "https://www.zincbar.com",
+      "borough": "Manhattan",
+      "defaultCategory": "music",
+      "venue": "Zinc Bar",
+      "address": "82 W 3rd St, New York, NY 10012"
+    },
+    {
+      "id": "orchestra-st-lukes",
+      "name": "Orchestra of St. Luke’s",
+      "type": "tribe",
+      "url": "https://oslmusic.org",
+      "defaultCategory": "music"
+    },
+    {
+      "id": "pangea",
+      "name": "Pangea",
+      "type": "tribe",
+      "url": "https://www.pangeanyc.com",
+      "borough": "Manhattan",
+      "defaultCategory": "music",
+      "venue": "Pangea",
+      "address": "178 2nd Ave, New York, NY 10003"
+    },
+    {
+      "id": "marine-park-alliance",
+      "name": "Marine Park Alliance",
+      "type": "tribe",
+      "url": "https://www.marineparkalliance.org",
+      "borough": "Brooklyn",
+      "defaultCategory": "outdoors"
+    },
+    {
+      "id": "madison-avenue-bid",
+      "name": "Madison Avenue BID",
+      "type": "tribe",
+      "url": "https://madisonavenuebid.org",
+      "borough": "Manhattan",
+      "defaultCategory": "community"
+    },
+    {
+      "id": "lic-partnership",
+      "name": "Long Island City Partnership",
+      "type": "tribe",
+      "url": "https://www.longislandcityqueens.com",
+      "borough": "Queens",
+      "defaultCategory": "community"
+    },
+    {
+      "id": "mocada",
+      "name": "MoCADA",
+      "type": "tribe",
+      "url": "https://mocada.org",
+      "borough": "Brooklyn",
+      "defaultCategory": "art"
+    },
+    {
+      "id": "ethical-culture",
+      "name": "New York Society for Ethical Culture",
+      "type": "tribe",
+      "url": "https://ethical.nyc",
+      "borough": "Manhattan",
+      "defaultCategory": "learn",
+      "venue": "New York Society for Ethical Culture",
+      "address": "2 W 64th St, New York, NY 10023"
+    },
+    {
+      "id": "loisaida",
+      "name": "Loisaida Center",
+      "type": "tribe",
+      "url": "https://loisaida.org",
+      "borough": "Manhattan",
+      "defaultCategory": "community",
+      "venue": "Loisaida Center",
+      "address": "710 E 9th St, New York, NY 10009"
+    },
+    {
+      "id": "moca",
+      "name": "Museum of Chinese in America",
+      "type": "tribe",
+      "url": "https://www.mocanyc.org",
+      "borough": "Manhattan",
+      "defaultCategory": "art",
+      "venue": "Museum of Chinese in America",
+      "address": "215 Centre St, New York, NY 10013"
+    },
+    {
+      "id": "explorers-club",
+      "name": "The Explorers Club",
+      "type": "tribe",
+      "url": "https://www.explorers.org",
+      "borough": "Manhattan",
+      "defaultCategory": "learn",
+      "venue": "The Explorers Club",
+      "address": "46 E 70th St, New York, NY 10021"
+    },
+    {
+      "id": "brick-theater",
+      "name": "The Brick Theater",
+      "type": "tribe",
+      "url": "https://bricktheater.com",
+      "borough": "Brooklyn",
+      "defaultCategory": "theater"
+    },
+    {
+      "id": "haiti-cultural-exchange",
+      "name": "Haiti Cultural Exchange",
+      "type": "tribe",
+      "url": "https://haiticulturalx.org",
+      "borough": "Brooklyn",
+      "defaultCategory": "art"
+    },
+    {
+      "id": "greenwich-house",
+      "name": "Greenwich House",
+      "type": "ics",
+      "url": "https://greenwichhouse.org/events/list/?ical=1",
+      "borough": "Manhattan",
+      "defaultCategory": "art"
+    },
+    {
+      "id": "st-ann-holy-trinity",
+      "name": "St. Ann & the Holy Trinity",
+      "type": "ics",
+      "url": "https://www.stannholytrinity.org/eventsnew/?ical=1",
+      "borough": "Brooklyn",
+      "defaultCategory": "music",
+      "venue": "St. Ann & the Holy Trinity Church",
+      "address": "157 Montague St, Brooklyn, NY 11201"
+    },
+    {
+      "id": "saint-thomas-church",
+      "name": "Saint Thomas Church Fifth Avenue",
+      "type": "ics",
+      "url": "https://www.saintthomaschurch.org/events.ics",
+      "borough": "Manhattan",
+      "defaultCategory": "music",
+      "venue": "Saint Thomas Church",
+      "address": "1 W 53rd St, New York, NY 10019",
+      "include": "concert|recital|organ|choir|carol|messiah|lessons|oratorio|music"
+    },
+    {
+      "id": "smiling-hogshead-ranch",
+      "name": "Smiling Hogshead Ranch",
+      "type": "ics",
+      "url": "https://calendar.google.com/calendar/ical/smilinghogsheadranch%40gmail.com/public/basic.ics",
+      "borough": "Queens",
+      "defaultCategory": "outdoors",
+      "venue": "Smiling Hogshead Ranch",
+      "address": "25-30 Skillman Ave, Long Island City, NY 11101"
+    },
+    {
+      "id": "times-up",
+      "name": "Time’s Up! rides and skates",
+      "type": "ics",
+      "url": "https://times-up.org/events.ics",
+      "defaultCategory": "sports",
+      "hintCats": [
+        "sports",
+        "outdoors"
+      ]
+    },
+    {
+      "id": "christ-church-riverdale",
+      "name": "Christ Church Riverdale",
+      "type": "ics",
+      "url": "https://calendar.google.com/calendar/ical/christchurchriverdale.org_iembf6mc3ufqmmdgkg9sko8od8%40group.calendar.google.com/public/basic.ics",
+      "borough": "Bronx",
+      "defaultCategory": "music",
+      "venue": "Christ Church Riverdale",
+      "address": "5030 Henry Hudson Pkwy E, Bronx, NY 10471",
+      "include": "concert|recital|series|choir|carol"
+    },
+    {
+      "id": "frick",
+      "name": "The Frick Collection",
+      "type": "ics",
+      "url": "https://www.trumba.com/calendars/frick2.ics",
+      "borough": "Manhattan",
+      "defaultCategory": "art",
+      "venue": "The Frick Collection",
+      "address": "1 E 70th St, New York, NY 10021"
+    },
+    {
+      "id": "society-illustrators",
+      "name": "Society of Illustrators",
+      "type": "ics",
+      "url": "https://societyillustrators.org/events/list/?ical=1",
+      "borough": "Manhattan",
+      "defaultCategory": "art",
+      "venue": "Society of Illustrators",
+      "address": "128 E 63rd St, New York, NY 10065"
+    },
+    {
+      "id": "uniondocs",
+      "name": "UnionDocs",
+      "type": "ics",
+      "url": "https://uniondocs.org/events/?ical=1",
+      "borough": "Brooklyn",
+      "defaultCategory": "film",
+      "venue": "UnionDocs",
+      "address": "352 Onderdonk Ave, Ridgewood, NY 11385"
+    },
+    {
+      "id": "powerhouse-arena",
+      "name": "powerHouse Arena",
+      "type": "ics",
+      "url": "https://powerhousearena.com/events/list/?ical=1",
+      "borough": "Brooklyn",
+      "defaultCategory": "learn",
+      "venue": "powerHouse Arena",
+      "address": "28 Adams St, Brooklyn, NY 11201"
     }
   ]
 }
