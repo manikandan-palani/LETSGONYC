@@ -72,7 +72,7 @@ export function safeUrl(u) {
   try { const x = new URL(String(u).trim()); return /^https?:$/.test(x.protocol) ? x.href : ''; } catch { return ''; }
 }
 
-const UA = 'Mozilla/5.0 (compatible; LetsGoNYC/1.0; +https://github.com/)';
+const UA = 'LetsGoNYC/1.0 (+https://manikandan-palani.github.io/LETSGONYC/; free public events guide)';
 
 export async function fetchText(url, { timeout = 25000, headers = {}, retries = 2 } = {}) {
   let lastErr;
