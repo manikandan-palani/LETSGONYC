@@ -400,7 +400,9 @@
       "type": "ics",
       "url": "https://bpca.ny.gov/calendar/list/?ical=1",
       "borough": "Manhattan",
-      "defaultCategory": "community"
+      "defaultCategory": "community",
+      "enabled": false,
+      "note": "HTTP 403 from GitHub Actions (bot block); do not bypass"
     },
     {
       "id": "city-parks-foundation",
@@ -441,7 +443,9 @@
       "url": "https://movingimage.org",
       "borough": "Queens",
       "venue": "Museum of the Moving Image",
-      "defaultCategory": "film"
+      "defaultCategory": "film",
+      "enabled": false,
+      "note": "HTTP 403 from GitHub Actions (bot block); do not bypass"
     },
     {
       "id": "st-anns-warehouse",
@@ -453,7 +457,9 @@
       "defaultCategory": "theater",
       "hintCats": [
         "theater"
-      ]
+      ],
+      "enabled": false,
+      "note": "HTTP 403 from GitHub Actions (bot block); do not bypass"
     },
     {
       "id": "van-cortlandt",
@@ -596,6 +602,26 @@
       "name": "BrooklynVegan",
       "type": "news",
       "url": "https://www.brooklynvegan.com/feed/"
+    },
+    {
+      "id": "bmcc-events",
+      "name": "BMCC",
+      "type": "tribe",
+      "url": "https://www.bmcc.cuny.edu",
+      "borough": "Manhattan",
+      "defaultCategory": "learn",
+      "campus": true
+    },
+    {
+      "id": "st-ignatius",
+      "name": "St. Ignatius Loyola",
+      "type": "ics",
+      "url": "https://ignatius.nyc/events/list/?ical=1",
+      "borough": "Manhattan",
+      "venue": "Church of St. Ignatius Loyola",
+      "address": "980 Park Ave, New York, NY 10028",
+      "defaultCategory": "music",
+      "include": "concert|recital|organ|choir|carol|music|messiah|sacred|festival"
     }
   ]
 }

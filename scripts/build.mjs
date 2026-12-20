@@ -54,6 +54,7 @@ const eventResults = await Promise.all(active.filter(s => s.type !== 'news').map
     if (src.images !== true) for (const e of events) e.image = '';
     report.push({ id: src.id, name: src.name, ok: true, count: events.length });
     log(`  ✓ ${src.id}: ${events.length} events (${raw.length} raw)`);
+    if (process.env.LOG_SAMPLES) for (const e of events.slice(0, 4)) log(`      · ${e.title} | ${e.venue || ''} | ${e.borough || '?'} | ${(e.categories || e.cats || []).join(',')}`);
     return events;
   } catch (e) {
     report.push({ id: src.id, name: src.name, ok: false, count: 0, error: redact(e.message || e).slice(0, 200) });
