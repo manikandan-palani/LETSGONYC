@@ -225,8 +225,8 @@ async function ics(src, ctx) {
       title: v.SUMMARY,
       start, end,
       allDay: v.DTSTART.allDay,
-      venue: loc.split(',')[0],
-      address: loc,
+      venue: loc.split(',')[0] || src.venue,
+      address: loc || src.address,
       url: v.URL || (v.DESCRIPTION?.match(/https?:\/\/\S+/) || [])[0],
       desc: v.DESCRIPTION,
       tags: v.CATEGORIES || [],
@@ -316,7 +316,77 @@ export function campusFilter(ev) {
   return ev;
 }
 
-export const EVENT_ADAPTERS = { socrata, ticketmaster, seatgeek, 'rss-events': rssEvents, ics, tribe, localist };
+/* College athletics on Sidearm Sports: one public calendar per school. We keep games played in NYC. */
+const NYC_CITY = /^(new york|manhattan|brooklyn|bronx|the bronx|riverdale|queens|flushing|jamaica|astoria|long island city|forest hills|bayside|corona|fresh meadows|staten island|randall'?s island)\b/i;
+const CITY_BORO = [[/staten island/i, 'Staten Island'], [/bronx|riverdale/i, 'Bronx'], [/brooklyn/i, 'Brooklyn'], [/queens|flushing|jamaica|astoria|long island city|forest hills|bayside|corona|fresh meadows/i, 'Queens'], [/new york|manhattan|randall/i, 'Manhattan']];
+async function sidearm(src, ctx) {
+  const today = nowNy().slice(0, 10), until = addDays(today, ctx.daysAhead);
+  const text = await ctx.fetchText(`${src.url.replace(/\/$/, '')}/calendar.ashx/calendar.ics`);
+  return parseICS(text).map(v => {
+    const s = v.DTSTART?.t;
+    if (!s || s.slice(0, 10) < today || s.slice(0, 10) > until) return null;
+    const title = String(v.SUMMARY || '').replace(/^\[[A-Z]\]\s*/, '').replace(/\s+/g, ' ').trim();
+    if (!/\s(vs\.?|versus)\s/i.test(title) || /\sat\s/i.test(title.replace(/\s(vs\.?|versus)\s.*/i, ''))) return null; // home or neutral games only
+    const [city = '', , ...rest] = String(v.LOCATION || '').split(/\s*,\s*/);
+    if (!NYC_CITY.test(city.trim())) return null;
+    const venue = rest.join(', ') || city;
+    const tix = String(v.DESCRIPTION || '').match(/Tickets:\s*(https?:\/\/\S+)/i)?.[1];
+    return {
+      title: src.short ? title.replace(src.long || src.name, src.short) : title,
+      start: s, allDay: v.DTSTART.allDay,
+      venue, address: `${venue}, ${city}`,
+      borough: (CITY_BORO.find(([re]) => re.test(city)) || [])[1],
+      url: tix || String(v.URL || '').replace(/&amp;/g, '&'),
+      desc: `${src.name} home game`,
+      tags: ['College sports'],
+      hintCats: ['sports'],
+    };
+  }).filter(Boolean);
+}
+
+/* NYC Open Data farmers markets: a yearly list of markets with their days and hours. We turn it into dated visits. */
+const DAYS = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'];
+function parseHour(t) {
+  const m = String(t).toLowerCase().replace(/\./g, '').match(/(\d{1,2})(?::(\d{2}))?\s*(am|pm|noon)?/);
+  if (!m) return null;
+  let h = +m[1]; const ap = m[3];
+  if (ap === 'pm' && h < 12) h += 12; if (ap === 'am' && h === 12) h = 0;
+  return `${String(h).padStart(2, '0')}:${m[2] || '00'}`;
+}
+async function nycMarkets(src, ctx) {
+  const rows = await ctx.fetchJson(`https://data.cityofnewyork.us/resource/${src.dataset}.json?$limit=5000`);
+  const year = rows.reduce((m, r) => Math.max(m, +r.year || 0), 0);
+  const today = nowNy().slice(0, 10);
+  const days = Math.min(ctx.daysAhead, src.daysAhead || 14);
+  const out = [];
+  for (const r of rows.filter(r => +r.year === year)) {
+    const yearRound = /^yes/i.test(r.open_year_round || '');
+    const yrDays = (String(r.open_year_round).match(/\(([^)]+)\)/) || [])[1];
+    const [from, to] = String(r.hoursoperations || '').split(/\s*[-–]\s*/);
+    const st = parseHour(from), en = parseHour(to);
+    if (!st) continue;
+    for (let i = 0; i < days; i++) {
+      const d = addDays(today, i);
+      const md = d.slice(5);
+      const inSeason = md >= '06-01' && md <= '11-22';
+      if (!inSeason && !yearRound) continue;
+      const dayList = String(!inSeason && yrDays ? yrDays : r.daysoperation || '').toLowerCase();
+      const wd = DAYS[new Date(`${d}T12:00:00Z`).getUTCDay()];
+      if (!dayList.includes(wd)) continue;
+      out.push({
+        title: titleCase(r.marketname || 'Farmers Market'),
+        start: `${d}T${st}`, end: en ? `${d}T${en}` : null,
+        venue: titleCase(r.marketname || ''), address: r.streetaddress, borough: r.borough,
+        lat: r.latitude ? +(+r.latitude).toFixed(5) : undefined, lon: r.longitude ? +(+r.longitude).toFixed(5) : undefined,
+        desc: `Farmers market with local produce.${/yes/i.test(r.accepts_ebt || '') ? ' Accepts SNAP/EBT.' : ''}`,
+        tags: ['Farmers market'], hintCats: ['food', 'markets'], free: true,
+      });
+    }
+  }
+  return out;
+}
+
+export const EVENT_ADAPTERS = { socrata, ticketmaster, seatgeek, 'rss-events': rssEvents, ics, tribe, localist, sidearm, 'nyc-markets': nycMarkets };
 
 /* ---------------- Editorial headlines (title + link only) ---------------- */
 

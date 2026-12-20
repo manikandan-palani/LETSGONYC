@@ -1,5 +1,5 @@
 {
-  "_help": "Every source is optional. If one fails, the build keeps going with the rest. Types: socrata, ticketmaster, seatgeek, rss-events, ics, tribe, localist, news. 'borough' is a hint used when an event has no address. 'campus': true drops deadlines, trainings, online-only and away events. 'enabled': false turns a source off. 'images': true shows that source's event photos; leave it off unless the source's terms allow reuse (other events get the site's own icons).",
+  "_help": "Every source is optional. If one fails, the build keeps going with the rest. Types: socrata, nyc-markets, sidearm (college athletics; keeps NYC home games), ticketmaster, seatgeek, rss-events, ics, tribe, localist, news. 'borough' is a hint used when an event has no address. 'campus': true drops deadlines, trainings, online-only and away events. 'enabled': false turns a source off. 'images': true shows that source's event photos; leave it off unless the source's terms allow reuse (other events get the site's own icons).",
   "sources": [
     {
       "id": "nyc-parks",
@@ -92,10 +92,9 @@
     {
       "id": "downtown-brooklyn",
       "name": "Downtown Brooklyn",
-      "type": "tribe",
-      "url": "https://downtownbrooklyn.com",
-      "borough": "Brooklyn",
-      "enabled": false
+      "type": "ics",
+      "url": "https://www.downtownbrooklyn.com/calendar/?ical=1",
+      "borough": "Brooklyn"
     },
     {
       "id": "cornell-tech",
@@ -110,6 +109,122 @@
       "defaultCategory": "learn",
       "enabled": false,
       "campus": true
+    },
+    {
+      "id": "nyc-farmers-markets",
+      "name": "NYC farmers markets",
+      "type": "nyc-markets",
+      "dataset": "8vwk-6iz2"
+    },
+    {
+      "id": "prospect-park",
+      "name": "Prospect Park Alliance",
+      "type": "tribe",
+      "url": "https://www.prospectpark.org",
+      "borough": "Brooklyn",
+      "defaultCategory": "outdoors"
+    },
+    {
+      "id": "riverside-park",
+      "name": "Riverside Park Conservancy",
+      "type": "tribe",
+      "url": "https://riversideparknyc.org",
+      "borough": "Manhattan",
+      "defaultCategory": "outdoors"
+    },
+    {
+      "id": "randalls-island",
+      "name": "Randall's Island Park Alliance",
+      "type": "tribe",
+      "url": "https://randallsisland.org",
+      "borough": "Manhattan",
+      "defaultCategory": "outdoors"
+    },
+    {
+      "id": "brooklyn-bird-club",
+      "name": "Brooklyn Bird Club",
+      "type": "tribe",
+      "url": "https://brooklynbirdclub.org",
+      "defaultCategory": "outdoors",
+      "hintCats": [
+        "outdoors"
+      ]
+    },
+    {
+      "id": "green-wood",
+      "name": "Green-Wood",
+      "type": "ics",
+      "url": "https://www.green-wood.com/events/?ical=1",
+      "borough": "Brooklyn",
+      "defaultCategory": "art",
+      "venue": "Green-Wood Cemetery",
+      "address": "500 25th St, Brooklyn, NY 11232"
+    },
+    {
+      "id": "historic-house-trust",
+      "name": "Historic House Trust",
+      "type": "tribe",
+      "url": "https://historichousetrust.org",
+      "defaultCategory": "learn"
+    },
+    {
+      "id": "si-childrens-museum",
+      "name": "Staten Island Children's Museum",
+      "type": "tribe",
+      "url": "https://sichildrensmuseum.org",
+      "borough": "Staten Island",
+      "defaultCategory": "kids",
+      "hintCats": [
+        "kids"
+      ]
+    },
+    {
+      "id": "si-museum",
+      "name": "Staten Island Museum",
+      "type": "tribe",
+      "url": "https://www.statenislandmuseum.org",
+      "borough": "Staten Island",
+      "defaultCategory": "art"
+    },
+    {
+      "id": "poster-house",
+      "name": "Poster House",
+      "type": "tribe",
+      "url": "https://posterhouse.org",
+      "borough": "Manhattan",
+      "defaultCategory": "art"
+    },
+    {
+      "id": "myrtle-avenue",
+      "name": "Myrtle Avenue Brooklyn Partnership",
+      "type": "tribe",
+      "url": "https://myrtleavenue.org",
+      "borough": "Brooklyn",
+      "defaultCategory": "community"
+    },
+    {
+      "id": "wagner-athletics",
+      "name": "Wagner Seahawks",
+      "type": "sidearm",
+      "url": "https://wagnerathletics.com",
+      "long": "Wagner College",
+      "short": "Wagner"
+    },
+    {
+      "id": "manhattan-jaspers",
+      "name": "Manhattan Jaspers",
+      "type": "sidearm",
+      "url": "https://gojaspers.com",
+      "long": "Manhattan University",
+      "short": "Manhattan Jaspers"
+    },
+    {
+      "id": "liu-athletics",
+      "name": "LIU Sharks",
+      "type": "sidearm",
+      "url": "https://liuathletics.com",
+      "long": "Long Island University",
+      "short": "LIU"
     },
     {
       "id": "gothamist",

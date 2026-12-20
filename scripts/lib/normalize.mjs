@@ -121,10 +121,14 @@ export function classify(ev, hintCats = [], defaultCat) {
 
 /* ---------- final shape ---------- */
 
+// Listings that aren't something to go and do (services, hearings, cancelled events).
+const NOT_AN_OUTING = /\b(mobile medical unit|medical van|flu shots?|tree drop.?off|ulurp|public hearing|board meeting|committee meeting|general meeting|budget hearing|cancell?ed|postponed|closed for|members.?only)\b/i;
+const OUTSIDE_NYC = /\b(N\.?J\.?|New Jersey|Conn\.|Connecticut|Pa\.|Pennsylvania|Mass\.|Massachusetts|R\.?I\.?|Rhode Island|Westchester|Yonkers|Hoboken|Jersey City|Newark|Long Island(?! City)|Hempstead|Elmont|East Meadow|White Plains|New Rochelle|Philadelphia|Boston|Washington,? D\.?C\.?)\b|,\s*(CT|PA|MA|NJ|DE|MD|VT|NH|ME|VA|OH)\b/;
 export function finalize(raw, source) {
   const ev = { ...raw };
   ev.title = cleanText(ev.title, 140);
   if (!ev.title || !ev.start) return null;
+  if (NOT_AN_OUTING.test(ev.title)) return null;
   if (/^(virtual|online|zoom)\b/i.test(ev.title) || /\b(virtual event|online only|via zoom)\b/i.test(ev.venue || '')) return null; // in-person NYC events only
   ev.desc = cleanText(ev.desc, 300);
   ev.venue = cleanText(ev.venue, 120);
@@ -136,6 +140,7 @@ export function finalize(raw, source) {
   ev.sourceId = source.id;
   const zip = String(ev.zip || '').match(/^\d{5}/)?.[0];
   if (zip && !boroughFromZip(zip)) return null; // has a postcode outside NYC (e.g. New Jersey, Long Island)
+  if (OUTSIDE_NYC.test(`${ev.address} ${ev.venue}`)) return null; // e.g. an away game or a day trip
   ev.borough = normBorough(ev.borough)
     || boroughFromZip(ev.zip || ev.address)
     || (ev.lat ? boroughFromCoords(ev.lat, ev.lon) : null)
@@ -144,7 +149,7 @@ export function finalize(raw, source) {
     || null;
   if (ev.lat && !inNyc(ev.lat, ev.lon)) { ev.lat = ev.lon = undefined; if (!source.borough) return null; }
   if (!ev.borough) return null; // we only list events we can place in one of the five boroughs
-  classify(ev, ev.hintCats || [], source.defaultCategory);
+  classify(ev, [...(ev.hintCats || []), ...(source.hintCats || [])], source.defaultCategory);
   ev.id = hash(`${source.id}|${ev.title}|${ev.start}|${ev.venue}`);
   return ev;
 }
