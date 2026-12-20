@@ -227,6 +227,365 @@
       "short": "LIU"
     },
     {
+      "id": "columbia-athletics",
+      "name": "Columbia Lions",
+      "type": "sidearm",
+      "url": "https://gocolumbialions.com",
+      "long": "Columbia University",
+      "short": "Columbia"
+    },
+    {
+      "id": "fordham-athletics",
+      "name": "Fordham Rams",
+      "type": "sidearm",
+      "url": "https://fordhamsports.com",
+      "long": "Fordham University",
+      "short": "Fordham"
+    },
+    {
+      "id": "st-johns-athletics",
+      "name": "St. John's Red Storm",
+      "type": "sidearm",
+      "url": "https://redstormsports.com",
+      "long": "St. John's University",
+      "short": "St. John's"
+    },
+    {
+      "id": "nyu-athletics",
+      "name": "NYU Violets",
+      "type": "sidearm",
+      "url": "https://gonyuathletics.com",
+      "long": "New York University",
+      "short": "NYU"
+    },
+    {
+      "id": "pratt-athletics",
+      "name": "Pratt Cannoneers",
+      "type": "sidearm",
+      "url": "https://goprattgo.com",
+      "long": "Pratt Institute",
+      "short": "Pratt"
+    },
+    {
+      "id": "sjny-athletics",
+      "name": "St. Joseph's Brooklyn Bears",
+      "type": "sidearm",
+      "url": "https://sjbkathletics.com",
+      "long": "St. Joseph's University - Brooklyn",
+      "short": "St. Joseph's Brooklyn"
+    },
+    {
+      "id": "mount-st-vincent-athletics",
+      "name": "Mount Saint Vincent Dolphins",
+      "type": "sidearm",
+      "url": "https://umsvathletics.com",
+      "long": "College of Mount Saint Vincent",
+      "short": "Mount Saint Vincent"
+    },
+    {
+      "id": "yeshiva-athletics",
+      "name": "Yeshiva Maccabees",
+      "type": "sidearm",
+      "url": "https://yumacs.com",
+      "long": "Yeshiva University",
+      "short": "Yeshiva"
+    },
+    {
+      "id": "maritime-athletics",
+      "name": "SUNY Maritime Privateers",
+      "type": "sidearm",
+      "url": "https://maritimeathletics.com",
+      "long": "SUNY Maritime",
+      "short": "SUNY Maritime"
+    },
+    {
+      "id": "baruch-athletics",
+      "name": "Baruch Bearcats",
+      "type": "sidearm",
+      "url": "https://athletics.baruch.cuny.edu",
+      "long": "Baruch College",
+      "short": "Baruch"
+    },
+    {
+      "id": "hunter-athletics",
+      "name": "Hunter Hawks",
+      "type": "sidearm",
+      "url": "https://www.huntercollegeathletics.com",
+      "long": "Hunter College",
+      "short": "Hunter"
+    },
+    {
+      "id": "ccny-athletics",
+      "name": "CCNY Beavers",
+      "type": "sidearm",
+      "url": "https://ccnyathletics.com",
+      "long": "City College of New York",
+      "short": "CCNY"
+    },
+    {
+      "id": "lehman-athletics",
+      "name": "Lehman Lightning",
+      "type": "sidearm",
+      "url": "https://lehmanathletics.com",
+      "long": "Lehman Athletics",
+      "short": "Lehman"
+    },
+    {
+      "id": "john-jay-athletics",
+      "name": "John Jay Bloodhounds",
+      "type": "sidearm",
+      "url": "https://johnjayathletics.com",
+      "long": "John Jay College",
+      "short": "John Jay"
+    },
+    {
+      "id": "brooklyn-college-athletics",
+      "name": "Brooklyn College Bulldogs",
+      "type": "sidearm",
+      "url": "https://www.brooklyncollegeathletics.com",
+      "long": "Brooklyn College",
+      "short": "Brooklyn College"
+    },
+    {
+      "id": "queens-college-athletics",
+      "name": "Queens College Knights",
+      "type": "sidearm",
+      "url": "https://queensknights.com",
+      "long": "Queens College",
+      "short": "Queens College"
+    },
+    {
+      "id": "csi-athletics",
+      "name": "CSI Dolphins",
+      "type": "sidearm",
+      "url": "https://csidolphins.com",
+      "long": "College of Staten Island",
+      "short": "CSI"
+    },
+    {
+      "id": "medgar-evers-athletics",
+      "name": "Medgar Evers Cougars",
+      "type": "sidearm",
+      "url": "https://mecathletics.com",
+      "long": "Medgar Evans College",
+      "short": "Medgar Evers"
+    },
+    {
+      "id": "bmcc-athletics",
+      "name": "BMCC Panthers",
+      "type": "sidearm",
+      "url": "https://bmccathletics.com",
+      "long": "Borough of Manhattan Community College",
+      "short": "BMCC"
+    },
+    {
+      "id": "bronx-cc-athletics",
+      "name": "Bronx Community College Broncos",
+      "type": "sidearm",
+      "url": "https://bronxbroncos.com",
+      "long": "Bronx Community College",
+      "short": "Bronx CC"
+    },
+    {
+      "id": "hostos-athletics",
+      "name": "Hostos Caimans",
+      "type": "sidearm",
+      "url": "https://hostosathletics.com",
+      "long": "Hostos Community College",
+      "short": "Hostos"
+    },
+    {
+      "id": "battery-park-city",
+      "name": "Battery Park City Authority",
+      "type": "ics",
+      "url": "https://bpca.ny.gov/calendar/list/?ical=1",
+      "borough": "Manhattan",
+      "defaultCategory": "community"
+    },
+    {
+      "id": "city-parks-foundation",
+      "name": "City Parks Foundation",
+      "type": "tribe",
+      "url": "https://cityparksfoundation.org",
+      "defaultCategory": "outdoors"
+    },
+    {
+      "id": "brooklyn-cb6",
+      "name": "Brooklyn Community Board 6",
+      "type": "tribe",
+      "url": "https://brooklyncb6.cityofnewyork.us",
+      "borough": "Brooklyn",
+      "defaultCategory": "community",
+      "exclude": "meeting|hearing|committee"
+    },
+    {
+      "id": "flatiron-nomad",
+      "name": "Flatiron NoMad Partnership",
+      "type": "tribe",
+      "url": "https://flatironnomad.nyc",
+      "borough": "Manhattan",
+      "defaultCategory": "community"
+    },
+    {
+      "id": "industry-city",
+      "name": "Industry City",
+      "type": "tribe",
+      "url": "https://industrycity.com",
+      "borough": "Brooklyn",
+      "defaultCategory": "markets"
+    },
+    {
+      "id": "moving-image",
+      "name": "Museum of the Moving Image",
+      "type": "tribe",
+      "url": "https://movingimage.org",
+      "borough": "Queens",
+      "venue": "Museum of the Moving Image",
+      "defaultCategory": "film"
+    },
+    {
+      "id": "st-anns-warehouse",
+      "name": "St. Ann's Warehouse",
+      "type": "tribe",
+      "url": "https://stannswarehouse.org",
+      "borough": "Brooklyn",
+      "venue": "St. Ann's Warehouse",
+      "defaultCategory": "theater",
+      "hintCats": [
+        "theater"
+      ]
+    },
+    {
+      "id": "van-cortlandt",
+      "name": "Van Cortlandt Park Alliance",
+      "type": "tribe",
+      "url": "https://vancortlandt.org",
+      "borough": "Bronx",
+      "venue": "Van Cortlandt Park",
+      "defaultCategory": "outdoors"
+    },
+    {
+      "id": "gowanus-dredgers",
+      "name": "Gowanus Dredgers Canoe Club",
+      "type": "tribe",
+      "url": "https://gowanusdredgers.org",
+      "borough": "Brooklyn",
+      "defaultCategory": "outdoors"
+    },
+    {
+      "id": "brooklyn-greenway",
+      "name": "Brooklyn Greenway Initiative",
+      "type": "tribe",
+      "url": "https://www.brooklyngreenway.org",
+      "borough": "Brooklyn",
+      "defaultCategory": "outdoors"
+    },
+    {
+      "id": "louis-armstrong-house",
+      "name": "Louis Armstrong House Museum",
+      "type": "tribe",
+      "url": "https://www.louisarmstronghouse.org",
+      "borough": "Queens",
+      "venue": "Louis Armstrong House Museum",
+      "defaultCategory": "music"
+    },
+    {
+      "id": "transit-museum",
+      "name": "New York Transit Museum",
+      "type": "tribe",
+      "url": "https://www.nytransitmuseum.org",
+      "borough": "Brooklyn",
+      "venue": "New York Transit Museum",
+      "defaultCategory": "learn"
+    },
+    {
+      "id": "queens-farm",
+      "name": "Queens County Farm Museum",
+      "type": "tribe",
+      "url": "https://www.queensfarm.org",
+      "borough": "Queens",
+      "venue": "Queens County Farm Museum",
+      "defaultCategory": "kids"
+    },
+    {
+      "id": "wyckoff-house",
+      "name": "Wyckoff House Museum",
+      "type": "tribe",
+      "url": "https://wyckoffmuseum.org",
+      "borough": "Brooklyn",
+      "defaultCategory": "learn"
+    },
+    {
+      "id": "riverside-church",
+      "name": "The Riverside Church",
+      "type": "tribe",
+      "url": "https://www.trcnyc.org",
+      "borough": "Manhattan",
+      "venue": "The Riverside Church",
+      "defaultCategory": "music",
+      "include": "concert|recital|organ|choir|carol|film|screening|lecture|talk|exhibit|festival|jazz|performance|dance|theatre|theater|tour|market|fair"
+    },
+    {
+      "id": "grace-church",
+      "name": "Grace Church",
+      "type": "ics",
+      "url": "https://gracechurchnyc.org/events/?ical=1",
+      "borough": "Manhattan",
+      "venue": "Grace Church",
+      "defaultCategory": "music",
+      "include": "concert|recital|organ|choir|carol|lessons|music|hymn|festival|tour"
+    },
+    {
+      "id": "scandinavia-house",
+      "name": "Scandinavia House",
+      "type": "ics",
+      "url": "https://www.scandinaviahouse.org/events/list/?ical=1",
+      "borough": "Manhattan",
+      "venue": "Scandinavia House",
+      "defaultCategory": "learn"
+    },
+    {
+      "id": "lmcc",
+      "name": "Lower Manhattan Cultural Council",
+      "type": "ics",
+      "url": "https://lmcc.net/events/list/?ical=1",
+      "borough": "Manhattan",
+      "defaultCategory": "art"
+    },
+    {
+      "id": "fit-events",
+      "name": "Fashion Institute of Technology",
+      "type": "ics",
+      "url": "https://events.fitnyc.edu/events/list/?ical=1",
+      "borough": "Manhattan",
+      "defaultCategory": "art",
+      "campus": true
+    },
+    {
+      "id": "gerald-lynch-theater",
+      "name": "Gerald W. Lynch Theater",
+      "type": "ics",
+      "url": "https://geraldwlynchtheater.com/calendar-events/list/?ical=1",
+      "borough": "Manhattan",
+      "venue": "Gerald W. Lynch Theater",
+      "defaultCategory": "theater"
+    },
+    {
+      "id": "mac-access",
+      "name": "Museum Access Consortium",
+      "type": "ics",
+      "url": "https://macaccess.org/programs/list/?ical=1",
+      "defaultCategory": "art"
+    },
+    {
+      "id": "wagner-society",
+      "name": "Wagner Society of New York",
+      "type": "ics",
+      "url": "https://wagnersocietyny.org/events/list/?ical=1",
+      "borough": "Manhattan",
+      "defaultCategory": "music"
+    },
+    {
       "id": "gothamist",
       "name": "Gothamist",
       "type": "news",

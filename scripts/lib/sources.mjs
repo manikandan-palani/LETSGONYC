@@ -252,7 +252,7 @@ async function tribe(src, ctx) {
         start: normTime(e.start_date),
         end: normTime(e.end_date),
         allDay: !!e.all_day,
-        venue: v.venue,
+        venue: v.venue || src.venue,
         address: [v.address, v.city, v.zip].filter(Boolean).join(', '),
         zip: v.zip,
         lat: v.geo_lat ? +(+v.geo_lat).toFixed(5) : undefined,
@@ -317,7 +317,7 @@ export function campusFilter(ev) {
 }
 
 /* College athletics on Sidearm Sports: one public calendar per school. We keep games played in NYC. */
-const NYC_CITY = /^(new york|manhattan|brooklyn|bronx|the bronx|riverdale|queens|flushing|jamaica|astoria|long island city|forest hills|bayside|corona|fresh meadows|staten island|randall'?s island)\b/i;
+const NYC_PLACE = /\b(new york|manhattan|brooklyn|bronx|riverdale|queens|flushing|jamaica|astoria|long island city|forest hills|bayside|corona|fresh meadows|staten island|randall'?s island)\b/i;
 const CITY_BORO = [[/staten island/i, 'Staten Island'], [/bronx|riverdale/i, 'Bronx'], [/brooklyn/i, 'Brooklyn'], [/queens|flushing|jamaica|astoria|long island city|forest hills|bayside|corona|fresh meadows/i, 'Queens'], [/new york|manhattan|randall/i, 'Manhattan']];
 async function sidearm(src, ctx) {
   const today = nowNy().slice(0, 10), until = addDays(today, ctx.daysAhead);
@@ -325,14 +325,20 @@ async function sidearm(src, ctx) {
   return parseICS(text).map(v => {
     const s = v.DTSTART?.t;
     if (!s || s.slice(0, 10) < today || s.slice(0, 10) > until) return null;
-    const title = String(v.SUMMARY || '').replace(/^\[[A-Z]\]\s*/, '').replace(/\s+/g, ' ').trim();
-    if (!/\s(vs\.?|versus)\s/i.test(title) || /\sat\s/i.test(title.replace(/\s(vs\.?|versus)\s.*/i, ''))) return null; // home or neutral games only
-    const [city = '', , ...rest] = String(v.LOCATION || '').split(/\s*,\s*/);
-    if (!NYC_CITY.test(city.trim())) return null;
-    const venue = rest.join(', ') || city;
+    let title = String(v.SUMMARY || '').replace(/^\[[A-Z]\]\s*/, '').replace(/\s+/g, ' ').trim();
+    const before = title.split(/\s(?:vs\.?|versus|v\.)\s/i)[0];
+    if (before === title || /\sat\s/i.test(before)) return null; // home or neutral-site games only
+    const loc = String(v.LOCATION || '').replace(/\s*\/\s*/g, ', ').trim();
+    if (!NYC_PLACE.test(loc)) return null;
+    let venue, city;
+    const paren = loc.match(/^(.*?)\s*\((.*)\)\s*$/);
+    if (paren) [city, venue] = NYC_PLACE.test(paren[1]) && !NYC_PLACE.test(paren[2]) ? [paren[1], paren[2]] : [paren[2], paren[1]];
+    else { const parts = loc.split(/\s*,\s*/); city = parts.slice(0, 2).join(', '); venue = parts.length > 2 ? parts.slice(2).join(', ') : parts[0]; }
+    if (src.long) title = title.replace(src.long, src.short || src.name);
+    if (src.short && !title.startsWith(src.short)) title = `${src.short} ${title}`;
     const tix = String(v.DESCRIPTION || '').match(/Tickets:\s*(https?:\/\/\S+)/i)?.[1];
     return {
-      title: src.short ? title.replace(src.long || src.name, src.short) : title,
+      title: title.replace(/\s+/g, ' '),
       start: s, allDay: v.DTSTART.allDay,
       venue, address: `${venue}, ${city}`,
       borough: (CITY_BORO.find(([re]) => re.test(city)) || [])[1],

@@ -122,13 +122,16 @@ export function classify(ev, hintCats = [], defaultCat) {
 /* ---------- final shape ---------- */
 
 // Listings that aren't something to go and do (services, hearings, cancelled events).
-const NOT_AN_OUTING = /\b(mobile medical unit|medical van|flu shots?|tree drop.?off|ulurp|public hearing|board meeting|committee meeting|general meeting|budget hearing|cancell?ed|postponed|closed for|members.?only)\b/i;
+const NOT_AN_OUTING = /\b(mobile medical unit|medical van|info(rmation)? sessions?|admissions? sessions?|office hours|webinar|flu shots?|tree drop.?off|ulurp|public hearing|board meeting|committee meeting|general meeting|budget hearing|cancell?ed|postponed|closed for|members.?only)\b/i;
 const OUTSIDE_NYC = /\b(N\.?J\.?|New Jersey|Conn\.|Connecticut|Pa\.|Pennsylvania|Mass\.|Massachusetts|R\.?I\.?|Rhode Island|Westchester|Yonkers|Hoboken|Jersey City|Newark|Long Island(?! City)|Hempstead|Elmont|East Meadow|White Plains|New Rochelle|Philadelphia|Boston|Washington,? D\.?C\.?)\b|,\s*(CT|PA|MA|NJ|DE|MD|VT|NH|ME|VA|OH)\b/;
 export function finalize(raw, source) {
   const ev = { ...raw };
   ev.title = cleanText(ev.title, 140);
   if (!ev.title || !ev.start) return null;
+  if (!/[a-z]/.test(ev.title) && ev.title.length > 6) ev.title = ev.title.toLowerCase().replace(/(^|[\s(\/-])([a-z])/g, (m, p, c) => p + c.toUpperCase()); // ALL CAPS titles
   if (NOT_AN_OUTING.test(ev.title)) return null;
+  if (source.include && !new RegExp(source.include, 'i').test(ev.title)) return null; // per-source keep list
+  if (source.exclude && new RegExp(source.exclude, 'i').test(ev.title)) return null; // per-source skip list
   if (/^(virtual|online|zoom)\b/i.test(ev.title) || /\b(virtual event|online only|via zoom)\b/i.test(ev.venue || '')) return null; // in-person NYC events only
   ev.desc = cleanText(ev.desc, 300);
   ev.venue = cleanText(ev.venue, 120);
