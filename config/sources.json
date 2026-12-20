@@ -673,7 +673,9 @@
       "type": "tribe",
       "url": "https://www.longislandcityqueens.com",
       "borough": "Queens",
-      "defaultCategory": "community"
+      "defaultCategory": "community",
+      "enabled": false,
+      "note": "HTTP 403 from GitHub Actions (bot block); do not bypass"
     },
     {
       "id": "mocada",
@@ -820,7 +822,9 @@
       "borough": "Manhattan",
       "defaultCategory": "art",
       "venue": "Society of Illustrators",
-      "address": "128 E 63rd St, New York, NY 10065"
+      "address": "128 E 63rd St, New York, NY 10065",
+      "enabled": false,
+      "note": "HTTP 403 from GitHub Actions (bot block); do not bypass"
     },
     {
       "id": "uniondocs",
